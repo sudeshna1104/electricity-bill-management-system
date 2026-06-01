@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Record Payment - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: white; margin: 0;">💳 Record Payment</h1>
+        <p style="color: white; margin: 0;">Welcome, <strong>{{ session['username'] }}</strong></p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <h3 style="color: #333; margin-bottom: 20px;">📝 Unpaid Bills</h3>
+        {% if bills %}
+        <form method="POST" style="max-width: 600px;">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Select Bill:</label>
+                <select name="bill_id" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    <option value="">-- Select a Bill --</option>
+                    {% for b in bills %}
+                        <option value="{{ b['bill_id'] }}">Bill #{{ b['bill_id'] }} | {{ b['name'] }} | ₹{{ "%.2f"|format(b['amount']) }} | Due: {{ b['due_date'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Amount Paid (₹):</label>
+                <input type="number" name="amount_paid" placeholder="Enter amount paid" step="0.01" min="0.01" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#218838'" onmouseout="this.style.background='#28a745'">💰 Record Payment</button>
+        </form>
+        {% else %}
+        <div style="text-align: center; padding: 40px; color: #666;">
+            <p style="font-size: 18px; margin: 0;">✓ No unpaid bills found.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/admin/dashboard" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; display: inline-block; transition: all 0.3s;" onmouseover="this.style.background='#5a6268'" onmouseout="this.style.background='#6c757d'">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Billing Reports - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: white; margin: 0;">📊 Billing Reports</h1>
+        <p style="color: white; margin: 0;">Welcome, <strong>{{ session['username'] }}</strong></p>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #333; margin-bottom: 20px;">📋 All Bills Report</h3>
+        {% if report %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Units (kWh)</th>
+                        <th>Amount (₹)</th>
+                        <th>Status</th>
+                        <th>Bill Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in report %}
+                    <tr>
+                        <td>{{ r['name'] }}</td>
+                        <td>{{ r['units'] }}</td>
+                        <td style="font-weight: 600;">{{ "%.2f"|format(r['amount']) }}</td>
+                        <td>
+                            {% if r['status'] == 'Paid' %}
+                                <span style="background: #28a745; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">✓ Paid</span>
+                            {% else %}
+                                <span style="background: #dc3545; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">⏳ Unpaid</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ r['bill_date'] or 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 40px; color: #666;">
+            <p style="font-size: 18px; margin: 0;">No bills found.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/admin/dashboard" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; display: inline-block; transition: all 0.3s;" onmouseover="this.style.background='#5a6268'" onmouseout="this.style.background='#6c757d'">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

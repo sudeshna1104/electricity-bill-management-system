@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Make Payment - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: white; margin: 0;">💳 Pay Your Bills</h1>
+        <p style="color: white; margin: 0;">Welcome, <strong>{{ session['username'] }}</strong></p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <h3 style="color: #333; margin-bottom: 20px;">📝 Your Unpaid Bills</h3>
+        {% if bills %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Bill ID</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Bill Date</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Units</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Amount Due</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Due Date</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bills %}
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">{{ b['bill_id'] }}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">{{ b['bill_date'] or 'N/A' }}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">{{ b['units'] }}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: 600;">₹{{ "%.2f"|format(b['amount']) }}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">{{ b['due_date'] }}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">
+                        <form method="POST" style="display: inline-grid; gap: 8px;">
+                            <input type="hidden" name="bill_id" value="{{ b['bill_id'] }}">
+                            <div style="font-size: 14px; color: #555;">Pay exact amount:</div>
+                            <input type="number" name="amount_paid" placeholder="₹{{ "%.2f"|format(b['amount']) }}" step="0.01" min="0.01" required style="width: 120px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <button type="submit" style="padding: 8px 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Pay Now</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No unpaid bills.</p>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/user/dashboard" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px;">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

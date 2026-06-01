@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Add Customer - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: white; margin: 0;">👤 Add New Customer</h1>
+        <p style="color: white; margin: 0;">Welcome, <strong>{{ session['username'] }}</strong></p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert alert-success">
+                ✓ {{ messages[0] }}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="card" style="max-width: 600px;">
+        <h3 style="color: #333; margin-bottom: 20px;">📋 Customer Information</h3>
+        <form method="POST">
+            <div style="margin-bottom: 15px;">
+                <label for="name" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter customer's full name" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="address" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Address</label>
+                <textarea id="address" name="address" placeholder="Enter customer's address" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; min-height: 80px;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="phone" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="username" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Login Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username for login" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="password" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Login Password</label>
+                <input type="password" id="password" name="password" placeholder="Choose a password" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#218838'" onmouseout="this.style.background='#28a745'">✓ Add Customer</button>
+        </form>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/admin/dashboard" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; display: inline-block; transition: all 0.3s;" onmouseover="this.style.background='#5a6268'" onmouseout="this.style.background='#6c757d'">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

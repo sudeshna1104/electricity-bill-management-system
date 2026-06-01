@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Bills - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="margin: 0;">Bills Management</h1>
+        <a href="/admin/generate-bill" class="btn btn-primary">📄 Generate New Bill</a>
+    </div>
+
+    <div class="card">
+        {% if bills %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Units (kWh)</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bill in bills %}
+                <tr>
+                    <td>#{{ bill['bill_id'] }}</td>
+                    <td>{{ bill['name'] }}</td>
+                    <td>{{ bill['bill_date'] }}</td>
+                    <td>{{ bill['units'] }}</td>
+                    <td>₹{{ "%.2f"|format(bill['amount']) }}</td>
+                    <td>
+                        {% if bill['status'] == 'Paid' %}
+                            <span class="badge badge-success">✓ Paid</span>
+                        {% else %}
+                            <span class="badge badge-danger">⏱ Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; color: #999;">No bills found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

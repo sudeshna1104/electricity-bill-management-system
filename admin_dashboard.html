@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Electricity Billing System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: white; margin: 0;">📊 Admin Dashboard</h1>
+        <p style="color: white; margin: 0;">Welcome, <strong>{{ session['username'] }}</strong></p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>👥 Total Customers</h3>
+            <p style="font-size: 28px; color: #667eea; font-weight: bold; margin: 10px 0;">{{ customers }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>📄 Total Bills</h3>
+            <p style="font-size: 28px; color: #667eea; font-weight: bold; margin: 10px 0;">{{ bills }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>⚠️ Unpaid Bills</h3>
+            <p style="font-size: 28px; color: #dc3545; font-weight: bold; margin: 10px 0;">{{ unpaid }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>💰 Total Revenue</h3>
+            <p style="font-size: 28px; color: #28a745; font-weight: bold; margin: 10px 0;">₹{{ "%.2f"|format(revenue) }}</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <h3 style="color: #333; margin-bottom: 20px;">⚡ Quick Actions</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+            <a href="/admin/add_customer" class="action-btn" style="background: #667eea;">➕ Add Customer</a>
+            <a href="/admin/generate_bill" class="action-btn" style="background: #28a745;">📝 Generate Bill</a>
+            <a href="/admin/payment" class="action-btn" style="background: #ffc107;">💳 Record Payment</a>
+            <a href="/admin/reports" class="action-btn" style="background: #dc3545;">📊 View Reports</a>
+        </div>
+    </div>
+
+    <!-- Recent Bills Table -->
+    <div class="card">
+        <h3 style="color: #333; margin-bottom: 20px;">📋 Recent Bills</h3>
+        {% if recent_bills %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Customer Name</th>
+                        <th>Amount (₹)</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in recent_bills %}
+                    <tr>
+                        <td>#{{ bill['bill_id'] }}</td>
+                        <td>{{ bill['name'] }}</td>
+                        <td>{{ "%.2f"|format(bill['amount']) }}</td>
+                        <td>
+                            {% if bill['status'] == 'Paid' %}
+                            <span style="background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 3px; font-weight: 600;">✓ Paid</span>
+                            {% else %}
+                            <span style="background: #f8d7da; color: #721c24; padding: 5px 10px; border-radius: 3px; font-weight: 600;">⏳ Unpaid</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ bill['bill_date'] or 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: #666; text-align: center; padding: 20px;">No bills found</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .action-btn {
+        display: block;
+        padding: 15px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+</style>
+{% endblock %}
